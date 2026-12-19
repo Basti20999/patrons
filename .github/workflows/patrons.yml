@@ -1,0 +1,33 @@
+name: Update patrons
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: patrons
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Tebex and give ranks
+        run: python3 sync.py
+        env:
+          TEBEX_SECRET: ${{ secrets.TEBEX_SECRET }}
+          GRANT_RANKS: ${{ vars.GRANT_RANKS }}
+      - name: Save the list
+        if: always()
+        run: |
+          git config user.name "patron-sync"
+          git config user.email "patron-sync@users.noreply.github.com"
+          for file in patrons.json granted.json; do
+            if [ -f "$file" ]; then git add "$file"; fi
+          done
+          git diff --cached --quiet || (git commit -m "Update patrons" && git push)
