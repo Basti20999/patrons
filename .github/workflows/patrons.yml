@@ -22,6 +22,7 @@ jobs:
         env:
           TEBEX_SECRET: ${{ secrets.TEBEX_SECRET }}
           GRANT_RANKS: ${{ vars.GRANT_RANKS }}
+          ALLOW_MASS_LOWER: ${{ vars.ALLOW_MASS_LOWER }}
       - name: Save the list
         if: always()
         run: |
