@@ -13,8 +13,10 @@ and:
 ## How a rank is given
 
 Through a 0 EUR Tebex payment of one hidden package in the disabled category
-"Patron (automatic, hidden)". Tebex then runs the package's commands on the EU server, even if the
-player is offline:
+"Patron (automatic, hidden)". Each package is also set to "disable it entirely" (Visibility tab), so
+it can't be bought through a direct link; it can still be given by manual payment. If grants ever
+fail with a Tebex error about the package, try turning that switch off. Tebex runs the package's
+commands on the EU server, even if the player is offline:
 
 | Package | ID | Commands |
 | --- | --- | --- |
